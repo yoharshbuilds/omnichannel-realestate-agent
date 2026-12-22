@@ -34,6 +34,7 @@ Leave **Block call on status codes** empty (an unknown lead is still worth calli
 | `check_availability` | `/tools/check-availability` | `project`, `bhk` ("2 BHK"), `budget` (as said, "1.2 crore") | 5 s / 1 | "Let me check what's available." |
 | `send_cost_sheet` | `/tools/send-cost-sheet` | `call_id`=Variable `call_data.id`, `phone`=Variable PHONE, `name`=Variable `custom_args.callee_name`, `project`, `bhk`, `floor` (number, optional) | 10 s / 1 | "Working that out for you." |
 | `send_brochure` | `/tools/send-brochure` | `call_id`, `phone`, `name` (Variables as above), `project`, `channel` (whatsapp / email / both), `email` | 10 s / 1 | "Sending it now." |
+| `send_floor_plan` | `/tools/send-floor-plan` | `call_id`, `phone`, `name` (Variables as above), `project`, `bhk` | 10 s / 1 | "Sending it now." |
 | `book_site_visit` | `/tools/book-site-visit` | `call_id`, `phone`, `name` (Variables), `project`, `date` (YYYY-MM-DD), `time` (HH:MM 24h), `attendees` | 10 s / **0** | "Let me block that slot." |
 | `book_callback` | `/tools/book-callback` | `call_id`, `phone` (Variables), `date`, `time`, `with_person` (boolean), `reason` | 5 s / 0 | — |
 | `prepare_transfer` | `/tools/prepare-transfer` | `call_id`, `phone` (Variables), `notes` ("one line on what they want") | 5 s / 1 | "Let me get someone for you." |

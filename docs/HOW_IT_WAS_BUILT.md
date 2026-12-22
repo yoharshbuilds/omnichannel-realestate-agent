@@ -227,7 +227,7 @@ Then read a test end to end: `test_visit_booking_runs_concierge` in [test_flows.
 
 1. **Easy:** add a fourth project to `data/projects.json` + `data/inventory.json`, run `scripts/make_brochures.py`, and confirm `check_availability` suggests it for the right budget.
 2. **Easy:** change the re-dial ladder to add a 5th call on day 3 at 12:00. Write the test first.
-3. **Medium:** add a `send_floor_plan` tool (WhatsApp document per configuration). Follow the `send_cost_sheet` pattern: route, channel function, template, Ringg tool row, prompt line, test.
+3. **Done, worth re-reading:** the `send_floor_plan` tool (WhatsApp document per configuration), written test-first in `tests/test_floor_plan.py`. It follows the `send_cost_sheet` pattern: route, channel function, template, Ringg tool row, prompt line, test.
 4. **Medium:** stop the agent from calling a lead whose site visit is already done: which guard and which flows?
 5. **Medium:** add Meta's `X-Hub-Signature-256` verification to the WhatsApp webhook (HMAC-SHA256 of the raw body with the app secret).
 6. **Hard:** push lead updates to a CRM (LeadSquared or a Google Sheet) after `handle_call_finished`. Make it idempotent and retryable using the task queue (hint: a new task kind `crm_sync`).

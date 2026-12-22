@@ -46,6 +46,7 @@ class Settings(BaseSettings):
     wa_template_visit_location: str = "visit_location"
     wa_template_stop_check: str = "stop_check"
     wa_template_cost_sheet: str = "cost_sheet"
+    wa_template_floor_plan: str = "floor_plan"
     wa_template_manager_alert: str = "manager_lead_alert"
     wa_template_nurture: str = "nurture_update"
 

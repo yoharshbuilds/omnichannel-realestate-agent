@@ -83,6 +83,14 @@ async def send_cost_sheet(*, call_id: str | None, phone: str, name: str, project
     return await _send(payload, call_id=call_id, phone=phone, kind="cost_sheet")
 
 
+async def send_floor_plan(*, call_id: str | None, phone: str, name: str, project: dict, config: str, url: str) -> dict:
+    s = get_settings()
+    label = f"{project['name']} {config}"
+    payload = _template(s.wa_template_floor_plan, phone, [name or "there", label],
+                        header=_doc(url, f"{label} floor plan.pdf"))
+    return await _send(payload, call_id=call_id, phone=phone, kind="floor_plan")
+
+
 async def send_visit_confirmation(*, call_id: str | None, phone: str, name: str, project: dict, when: str) -> dict:
     s = get_settings()
     payload = _template(s.wa_template_visit, phone, [name or "there", project["name"], when, project["site_address"]])

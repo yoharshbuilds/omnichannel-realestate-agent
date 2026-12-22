@@ -12,8 +12,11 @@ from app import cadence, clock, costsheet, db, managers
 from app.channels import email, whatsapp
 from app.emailparse import normalize_email
 from app.leads import known_summary, notify_manager, whisper
-from app.pricing import availability, availability_text, cost_sheet, inr_spoken
-from app.projects import brochure_path, brochure_url, details_line, find_project, spoken_summary, visit_slot_problem
+from app.pricing import availability, availability_text, cost_sheet, inr_spoken, inventory, match_config
+from app.projects import (
+    brochure_path, brochure_url, details_line, find_project, floor_plan_path, floor_plan_url, spoken_summary,
+    visit_slot_problem,
+)
 from app.routes.common import project_names, reply, require_tool_secret
 from app.scheduler import next_call_slot
 from app.scoring import rescore
@@ -150,6 +153,38 @@ async def send_cost_sheet(body: CostSheetIn):
     if r["ok"]:
         return reply(said + " The detailed cost sheet is on their WhatsApp.", sent=True)
     return reply(said + " The cost sheet couldn't be sent on WhatsApp; offer email.", sent=False)
+
+
+class FloorPlanIn(BaseModel):
+    call_id: str
+    phone: str
+    name: str = ""
+    project: str
+    bhk: str
+
+
+@router.post("/send-floor-plan")
+async def send_floor_plan(body: FloorPlanIn):
+    project = find_project(body.project)
+    if not project:
+        return no_project()
+    # match_config returns every unit when it hears no number, so ask rather than guess a plan
+    heard_size = any(ch.isdigit() for ch in body.bhk)
+    units = match_config(inventory()[project["id"]]["unit_types"], body.bhk) if heard_size else []
+    if not units:
+        configs = ", ".join(project["configurations"])
+        return reply(f"{project['name']} doesn't have that configuration. It has {configs}. Ask which one they want.",
+                     sent=False)
+
+    config = units[0]["config"]
+    db.upsert_lead(body.phone, name=body.name, project_id=project["id"], bhk=config, last_call_id=body.call_id)
+    if not floor_plan_path(project, config).exists():
+        return reply(f"The {config} floor plan isn't available to send. Say the sales manager will share it.", sent=False)
+    r = await whatsapp.send_floor_plan(call_id=body.call_id, phone=body.phone, name=body.name, project=project,
+                                       config=config, url=floor_plan_url(project, config))
+    if r["ok"]:
+        return reply(f"Sent the {project['name']} {config} floor plan on WhatsApp.", sent=True)
+    return reply(f"The {config} floor plan couldn't be sent on WhatsApp. Say the sales manager will share it.", sent=False)
 
 
 # ---------- on-call: visits, callbacks, transfers ----------

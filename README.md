@@ -73,7 +73,7 @@ to sales managers, post-call CRM updates, a funnel dashboard and persona evals.
 ## Mid-call tools (what the agent can do)
 `lead_context` (pre-call: what we know + manager), `project_info`, `check_availability` (fits budget? best
 in-budget alternative), `send_cost_sheet` (personalised all-inclusive PDF on WhatsApp; the server does the maths),
-`send_brochure` (WhatsApp/email; spoken emails normalised), `book_site_visit` (hours, closed days, reschedules),
+`send_floor_plan` (WhatsApp PDF for the unit discussed), `send_brochure` (WhatsApp/email; spoken emails normalised), `book_site_visit` (hours, closed days, reschedules),
 `book_callback`, `prepare_transfer` (whisper summary to an on-duty manager, or "book a callback instead").
 
 ## Project layout
@@ -113,12 +113,9 @@ Then open `http://localhost:8000/admin/dashboard`. Raw tables: `/admin/leads`, `
 ```bash
 uv run pytest
 ```
-57 tests with a frozen clock: pricing and budget parsing, intake formats, calling window and limits, the
+62 tests with a frozen clock: pricing and budget parsing, intake formats, calling window and limits, the
 re-dial ladder, opt-outs, idempotent webhooks, the visit concierge end to end, WhatsApp buttons, transfers,
 reactivation and nurture campaigns, the funnel.
-
-`tests/test_floor_plan.py` is an open exercise (a `send_floor_plan` tool, written test-first), so its 5
-tests fail until that feature is implemented.
 
 ## Persona evals
 Claude plays the speed-to-lead agent with the real prompt and tools, another Claude plays a caller

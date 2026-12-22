@@ -9,6 +9,7 @@ sends a payload per button index.
 | `brochure_share` | Document | Hi {{1}}, thank you for your interest in {{2}}. Here is the brochure. Reply here if you'd like to book a site visit. | — |
 | `project_details` | — | Hi {{1}}, here are the key details of {{2}}: {{3}}. Our advisor will be happy to answer any questions. | — |
 | `cost_sheet` | Document | Hi {{1}}, here is the cost sheet for {{2}}. All-inclusive estimate: {{3}}. Final figures are confirmed in the allotment letter. | — |
+| `floor_plan` | Document | Hi {{1}}, here is the floor plan for {{2}}. Reply here if you have any questions. | — |
 | `site_visit_confirmation` | — | Hi {{1}}, your site visit to {{2}} is confirmed for {{3}}. Address: {{4}}. | — |
 | `visit_reminder` | — | Hi {{1}}, a reminder of your visit to {{2}} on {{3}}. Will you be coming? | Quick reply: "Yes, I'll be there" · "Reschedule" |
 | `visit_location` | Location | Hi {{1}}, see you {{2}}. Here's the location. {{3}} ({{4}}) will meet you at the sales lounge. | — |

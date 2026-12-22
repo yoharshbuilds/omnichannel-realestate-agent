@@ -1,7 +1,4 @@
-"""Exercise 3: the send_floor_plan tool. These tests are the spec. Make them pass one at a time:
-
-    uv run pytest tests/test_floor_plan.py -x -q
-"""
+"""The send_floor_plan tool, written test-first."""
 
 from app.projects import find_project
 from tests.conftest import PHONE, payload_of

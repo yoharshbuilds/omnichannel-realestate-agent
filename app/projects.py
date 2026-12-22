@@ -9,6 +9,7 @@ from app.config import ROOT, get_settings
 
 CATALOG = ROOT / "data" / "projects.json"
 BROCHURES = ROOT / "static" / "brochures"
+FLOOR_PLANS = ROOT / "static" / "floor_plans"
 
 
 @lru_cache
@@ -36,6 +37,19 @@ def brochure_path(project: dict) -> Path:
 
 def brochure_url(project: dict) -> str:
     return f"{get_settings().public_base_url.rstrip('/')}/static/brochures/{project['brochure_file']}"
+
+
+def floor_plan_file(project: dict, config: str) -> str:
+    """"3 BHK" at Skyline Heights -> skyline-heights-3-bhk.pdf"""
+    return f"{project['id']}-{config.lower().replace(' ', '-')}.pdf"
+
+
+def floor_plan_path(project: dict, config: str) -> Path:
+    return FLOOR_PLANS / floor_plan_file(project, config)
+
+
+def floor_plan_url(project: dict, config: str) -> str:
+    return f"{get_settings().public_base_url.rstrip('/')}/static/floor_plans/{floor_plan_file(project, config)}"
 
 
 def details_line(project: dict) -> str:
